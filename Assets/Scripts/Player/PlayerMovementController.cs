@@ -5,6 +5,11 @@ using UnityEngine.InputSystem;
 
 namespace RedLadyGames.Player {
 	public class PlayerMovementController : MonoBehaviour {
+		// Movement code, ignore below
+
+
+
+		
 		public float maxVelocity = 10f;
 		[Tooltip("Seconds to go from standing still to max velocity. 0 = instant.")]
 		public float timeToMaxSpeed = 0.1f;

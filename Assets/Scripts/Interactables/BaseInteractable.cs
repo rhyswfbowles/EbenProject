@@ -5,38 +5,24 @@ namespace RedLadyGames.Interactions
 {
     public class BaseInteractable : MonoBehaviour
     {
-
-        protected BasePlayer _basePlayer;
-
-        private DialogBoxManager _dialogBoxManager;
-
-        private void Awake()
-        {
-            _dialogBoxManager = gameObject.AddComponent<DialogBoxManager>();
-        }
-
-        private void Start()
-        {
-            _basePlayer = GameManager.Player;
-            Debug.Log("Player: " + _basePlayer);
-        }
+        // This is something called inheritance.
+        // It allows us to define a set of "Base" rules which we can then make another class which inherits them
+        // It means we can have "Generic" things happen and then specific things but gives us a single place to update the code for that
 
         protected virtual void OnPlayerLook()
         {
             
-            _dialogBoxManager.SetDialogMessage(new GUIContent("Press E to interact"));
-            _dialogBoxManager.ShowDialogBox(true);
+            GameManager.Player.ShowPrompt("Press E to interact");
         }
 
         protected virtual void OnPlayerLookExit()
         {
-            _dialogBoxManager.SetDialogMessage(new GUIContent(""));
-            _dialogBoxManager.ShowDialogBox(false);
+            GameManager.Player.HidePrompt();
         }
 
         protected virtual void TriggerInteraction()
         {
-            Debug.Log("Interact triggered");
+            // This is where could apply global rules for all interactable items before then calls the specific script for them
         }
     }
 

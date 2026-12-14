@@ -9,6 +9,8 @@ namespace RedLadyGames {
         public static BasePlayer Player { get; private set; }
 		private void Awake()
 		{
+            // If this doesn't exist then allow it to exist and set to never destroy on scene changes
+            // Otherwise delete this as we have 2 and only 1 can exist
 			if (Instance == null)
 			{
 				Instance = this;
@@ -22,11 +24,10 @@ namespace RedLadyGames {
 
 		private void Start()
 		{
-			Application.targetFrameRate = -1;
+            // Lock the cursor to center and hidden
 			LockCursor();
-            Debug.Log(GameObject.FindGameObjectWithTag("Player"));
+            // Create a globally managedd player instance so we can reference the player from anywhere
             Player = GameObject.FindGameObjectWithTag("Player").GetComponent<BasePlayer>();
-            Debug.Log(Player);
 		}
 		
 		public void LockCursor()
