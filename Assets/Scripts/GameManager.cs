@@ -7,6 +7,7 @@ namespace RedLadyGames {
 	public class GameManager : MonoBehaviour {
 		public static GameManager Instance { get; private set; }
         public static BasePlayer Player { get; private set; }
+		public static Camera MainCamera { get; private set; }
 		private void Awake()
 		{
             // If this doesn't exist then allow it to exist and set to never destroy on scene changes
@@ -28,6 +29,8 @@ namespace RedLadyGames {
 			LockCursor();
             // Create a globally managedd player instance so we can reference the player from anywhere
             Player = GameObject.FindGameObjectWithTag("Player").GetComponent<BasePlayer>();
+			MainCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
+
 		}
 		
 		public void LockCursor()
