@@ -29,34 +29,8 @@ namespace RedLadyGames.Player {
             // remove the held item layer from the main camera
             mainCamera.cullingMask = LayerUtils.RemoveLayerFromList(mainCamera.cullingMask, "HeldItem");
 
-            // This is here incase youu find code easier to read and understand the changes in effect.
-            // This just checks we don't already have that camera present to avoid adding an extra
-            if (GameObject.FindGameObjectWithTag("HeldItemCamera") == null)
-            {
-                // Add the held item camera
-                heldItemCamera = new GameObject().AddComponent<Camera>();
-                heldItemCamera.transform.SetParent(mainCamera.transform);
-                heldItemCamera.name = "HeldItem Camera";
-                heldItemCamera.tag = "HeldItemCamera";
-                heldItemCamera.gameObject.layer = LayerMask.NameToLayer("HeldItem");
-
-                // Set the culling mask to only be the held item layer
-                heldItemCamera.cullingMask = 0;
-                heldItemCamera.cullingMask = LayerUtils.AddLayerToList(heldItemCamera.cullingMask, "HeldItem");
-
-                UniversalAdditionalCameraData heldItemCameraData = heldItemCamera.GetUniversalAdditionalCameraData();
-                heldItemCameraData.renderType = CameraRenderType.Overlay;
-
-
-            }
-
-            // Get the camera data
-            UniversalAdditionalCameraData mainCameraData = mainCamera.GetUniversalAdditionalCameraData();
-            if(mainCameraData.cameraStack.Contains(heldItemCamera))
-            {
-                // Add the overlay camera to the stack (ORDER IS IMPORTANT - TOP DOWN)
-                mainCameraData.cameraStack.Add(heldItemCamera);  
-            }
+  
+            OverlayCameraUtils.AddOverlayCamera(mainCamera, "HandHeldCamera");
 
         }
 
