@@ -25,7 +25,7 @@ namespace RedLadyGames.Player {
 
             LayerMask heldItemLayer = LayerMask.NameToLayer("HeldItem");
 
-            mainCamera = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
+            mainCamera = GameManager.MainCamera;
             // remove the held item layer from the main camera
             mainCamera.cullingMask = LayerUtils.RemoveLayerFromList(mainCamera.cullingMask, "HeldItem");
 
