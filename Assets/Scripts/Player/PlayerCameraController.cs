@@ -31,7 +31,7 @@ namespace RedLadyGames.Player {
 
             // This is here incase youu find code easier to read and understand the changes in effect.
             // This just checks we don't already have that camera present to avoid adding an extra
-            if (!GameObject.FindGameObjectWithTag("HeldItemCamera"))
+            if (GameObject.FindGameObjectWithTag("HeldItemCamera") == null)
             {
                 // Add the held item camera
                 heldItemCamera = new GameObject().AddComponent<Camera>();
